@@ -1,0 +1,40 @@
+{
+  "name": "leak-sentinel",
+  "version": "0.3.0",
+  "description": "Memory leak detection and diagnostics for Node.js servers — heap sampling, listener tracking, and leak-suspect scoring.",
+  "main": "./src/index.js",
+  "exports": {
+    ".": {
+      "require": "./src/index.js",
+      "import": "./src/index.mjs"
+    },
+    "./preload": {
+      "require": "./preload.js",
+      "import": "./preload.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "leak-sentinel": "bin/cli.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "preload.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node examples/leaky-server.js"
+  },
+  "keywords": ["memory-leak", "node", "express", "profiling", "monitoring", "heap"],
+  "author": "Shathananda Bhat N",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2"
+  }
+}
